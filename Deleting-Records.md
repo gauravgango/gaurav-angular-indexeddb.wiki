@@ -36,7 +36,7 @@ For example users table containing the addresses index for table address
    };
 
    db.models.equal(3).withRelations(relations).then(function(){
-      console.log('all records where address _id was 3 have been deleted and all users record where the current record was attached has been updated);
+      console.log('all records where address _id was 3 have been deleted and all users record where the current record was attached has been updated');
    });
 ````
 
