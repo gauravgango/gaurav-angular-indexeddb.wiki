@@ -90,22 +90,100 @@ fields : [{
    name : 'address1',
 }]
 ````
-Suppose we already have data inside users table for example the add fired on users model
+Suppose we already have data inside users table for example the add fired on users model.
 
 To add with relation do the following
+*Create an object with its property names as tables names where address will be attached
+*Further the the property will again be an object containing field property indicating index
 ````javascript
    angular.module('demo').controller('testController', function($scope, indexeddb){
      $scope.test = 'No record';
 
      indexeddb.then(function (db) {
           var address = {
-               email : 'test@test.com',
-               name : {
-                 firstName : 'test'
-               }
+               address1 : 'address1',
           }
-          db.models.users.add(user).then(function(record){
+    
+         var relation = {
+              users : { //the name of the table where address will be attached as property name
+                    field : 'addresses', //index of the users table where address will be stored
+              }
+         }
+
+          db.models.users.withRelations(relation).add(address).then(function(record){
                 $scope.test = record; //note your scope will be automatically updated.
           });
      });
+````
+
+**Note** The record instance in this case will be also consists a *Relations* property containing all the affected users record where the current address was attached
+
+You can also set multiple tables for relation to be added like users table and contacts table.
+````javascript
+ var relation = {
+    users : {
+       field : 'addresses'
+    },
+    contacts : {
+       field : 'contactAddresses'
+    }
+ }
+````
+
+## Passing filter to the Add with relation
+ You can also pass a secondary property by the name **filter** along with field. The filter property will be a function which will receive the current record value to be joined, in this case with users you will get each record value to be compared against. You must return true or false. 
+
+The filters result passing true will will be used add relation other any other result will simply be ignored.
+
+For example you only want to add it against user where **_id** is **3** or **isSingle** is **false**,
+
+````javascript
+   angular.module('demo').controller('testController', function($scope, indexeddb){
+     $scope.test = 'No record';
+
+     indexeddb.then(function (db) {
+          var address = {
+               address1 : 'address1',
+          }
+    
+         var relation = {
+              users : { //the name of the table where address will be attached as property name
+                    field : 'addresses', //index of the users table where address will be stored,
+                    filter : function (userRecord){
+                         return (userRecord._id === 3 || userRecord.isSingle === true);
+                    }
+              }
+         }
+
+          db.models.users.withRelations(relation).add(address).then(function(record){
+                $scope.test = record; //note your scope will be automatically updated.
+          });
+     });
+````
+
+##Adding data with many to many relationship
+Similarly you can have many to many relationship where both the sides will contain links.
+For example the users table and address table. We already know how to attach address to a user but what if we want to attach users to address as well.
+
+In order to achieve this the address table will have an index by the name **users** as multiEntry and will also be an array type.
+
+Our relation object will also contain a property many which again will be an object containing two more properties **field** and **isMany**. The **field** property will indicate index in address table and **isMany** flag will be set to true.
+
+````javascript
+    var relation = {
+       users : { //the name of the table where address will be attached as property name
+           field : 'addresses', //index of the users table where address will be stored,
+           filter : function (userRecord){
+                return (userRecord._id === 3 || userRecord.isSingle === true);
+           },
+           many {
+             field : 'users' //index in address table
+             isMany : true
+           }
+       }
+    }
+
+    db.models.users.withRelations(relation).add(address).then(function(record){
+                $scope.test = record; //note your scope will be automatically updated.
+          });
 ````
