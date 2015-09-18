@@ -11,7 +11,7 @@ First create an array like
 
 In the array **tables** keep adding objects. Each object will represent schema of an table/objectStore
 
-### Naming Table/ObjectStore
+## Naming Table/ObjectStore
  Say we are to create an table/objectStore with name **users**. We will create an object with property **name** as users
 
 ````javascript
@@ -41,13 +41,81 @@ Inside the fields array you will then need to create objects will either corresp
    var tables = [{
        name : 'users',
        fields : [{
-           name : '_id',
-           keyPath : true
+           name : '_id', //setting the name of keyPath
+           keyPath : true //setting this field as keyPath
        }];
    }];
 ````
 
 Just give the **name** property indicating the name of keyPath and set property **keyPath** to true.
+The keyPath fields will have auto increment setup.
+
+**Note* Only one keyPath is allowed per table//objectStore. If you try to add more than one then you will get an error.
+
+## Creating Indexes
+In order to create index, simply add another object to fields array with name property. For example if we were to create an email index then we have to add it like this
+
+````javascript
+   var tables = [{
+       name : 'users',
+       fields : [{
+           name : '_id',
+           keyPath : true
+       },{
+           name : 'email' //adding an index 
+       }];
+   }];
+````
+This will add an index in the table/objectStore with name email.
 
 
+## Adding properties to indexes
+You can add various properties to indexes like **multiEntry**, **unique** or set how the index needs to track the record with **keyPathValue**.
 
+### Adding multiEntry
+In order to add multiEntry property to index you can simply pass another property along with index name stating mulitEntry to be true, for example we would like to have an **addresses** index which will be an array and would like to track each item in array. To do this 
+
+````javascript
+   var tables = [{
+       name : 'users',
+       fields : [{
+           name : '_id',
+           keyPath : true
+       },{
+           name : 'email'
+       },{
+           name : 'addresses'
+           multiEntry : true //adding multiEntry
+       }];
+   }];
+````
+
+This will create an addresses index as multiEntry.
+
+
+### Adding unique
+Just like we have added multiEntry property to the field we can also add the unique property to the index. This will set the index to only have unique value else the indexeddb will throw an error if you try to duplicate entries in this index
+
+For example in the the above schema if we were to have email as unique entry then
+
+````javascript
+   var tables = [{
+       name : 'users',
+       fields : [{
+           name : '_id',
+           keyPath : true
+       },{
+           name : 'email',
+           unique : true
+       },{
+           name : 'addresses'
+           multiEntry : true
+       }];
+   }];
+````
+
+This will set email index as unique property
+
+
+### Adding keyPathValue
+In indexed 
