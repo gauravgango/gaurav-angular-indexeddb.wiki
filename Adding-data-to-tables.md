@@ -6,7 +6,7 @@ When we have a **db** instance you can call **db.models** followed by your table
 
 If you have set timeStamps it will also provide timeStamps value
 
-````javasript
+````javascript
  angular.module('demo').controller('testController', function($scope, indexeddb){
      $scope.test = 'No record';
 
@@ -30,4 +30,29 @@ The result will return an array of objects with keyPath values as well as timeSt
 
 For example
 ````javascript
+ angular.module('demo').controller('testController', function($scope, indexeddb){
+     $scope.test = 'No record';
+
+     indexeddb.then(function (db) {
+          var users = [{
+               email : 'test@test.com',
+               name : {
+                 firstName : 'test'
+               }
+            },{
+               email : 'test1@test.com',
+               name : {
+                 firstName : 'test1',
+                 middleName : 'middleTest1'
+               },
+               isSingle : false,
+            },{
+               email : 'test2@test.com',
+               isSingle : false,
+            }]
+          db.models.users.addMultiple(users).then(function(records){
+                $scope.test = records; //note your scope will be automatically updated.
+          });
+     });
+});
 ````
