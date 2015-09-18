@@ -1,0 +1,33 @@
+#Adding data
+In your controller after you got the **db** instance you will be able to use the inbuilt query builder to add, update , fetch or delete in indexeddb.
+
+## Adding a single record to table
+When we have a **db** instance you can call **db.models** followed by your table/objectStore name and fire the add function. In the add function you can pass the data you want to save and the function will run asynchronously and provide an **then** with newly created record with keyPath value as well.
+
+If you have set timeStamps it will also provide timeStamps value
+
+````javasript
+ angular.module('demo').controller('testController', function($scope, indexeddb){
+     $scope.test = 'No record';
+
+     indexeddb.then(function (db) {
+          var user = {
+               email : 'test@test.com',
+               name : {
+                 firstName : 'test'
+               }
+          }
+          db.models.users.add(user).then(function(record){
+                $scope.test = record; //note your scope will be automatically updated.
+          });
+     });
+});
+````
+
+## Adding multiple records
+You can also add multiple records at once using the **addMultiple** function.
+The result will return an array of objects with keyPath values as well as timeStamps if set.
+
+For example
+````javascript
+````
