@@ -118,4 +118,50 @@ This will set email index as unique property
 
 
 ### Adding keyPathValue
-In indexed 
+In indexeddb you can set how the index will track its data. If you want set that an property by name which is an object has a property by name firstName and you would like to track the firstName property as an index then you could use the keyPathValue property for the index.
+
+This is actually creating an compound key for the index
+
+````javascript
+   var tables = [{
+       name : 'users',
+       fields : [{
+           name : '_id',
+           keyPath : true
+       },{
+           name : 'email',
+           unique : true
+       },{
+           name : 'addresses'
+           multiEntry : true
+       },{
+           name : 'firstName'
+           keyPathValue : 'name.firstName' //setting nested key values
+       }];
+   }];
+````
+
+Similarly if you would like to track two or more values as compound key you can pass an array containing the names of those properties. 
+For example to make an index that tracks both values together **name.firstName** and **name.lastName** then by the index name **fullName**
+
+````javascript
+   var tables = [{
+       name : 'users',
+       fields : [{
+           name : '_id',
+           keyPath : true
+       },{
+           name : 'email',
+           unique : true
+       },{
+           name : 'addresses'
+           multiEntry : true
+       },{
+           name : 'firstName'
+           keyPathValue : 'name.firstName'
+       },{
+           name : 'fullname'
+           keyPathValue : ['name.firstName', 'name.lastName'] //creating compound key
+       }];
+   }];
+````
