@@ -30,7 +30,7 @@ There are no return in resolve
       }
    };   
 
-db.models.users.select('email').whereIn(['test@test.com','test5@test.com]).update(updateData).then(function(){
+db.models.users.select('email').whereIn(['test@test.com','test5@test.com']).update(updateData).then(function(){
       console.log('successfully updated records');
    });
 ````
