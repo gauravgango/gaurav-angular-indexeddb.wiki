@@ -44,3 +44,15 @@ angular.module('demo').config(function(indexeddbProvider){
     indexeddbProvider.setDbTables(tables);
 })
 ````
+
+## Usage
+In you controller/factory just add **indexeddb** in your dependencies and call an then function to get a complete instance of models. The **db** will contain model an instance of **indexedDB** wrapped around in angular irrespective of browser.
+
+````javascript
+   angular.module('demo').controller('testController', function($scope, indexeddb){
+       indexeddb.then(function (db) {
+           
+        })
+
+});
+````
