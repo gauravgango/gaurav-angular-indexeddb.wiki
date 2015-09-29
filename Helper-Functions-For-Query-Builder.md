@@ -61,3 +61,12 @@ The result of these relationships will be contained inside a property in each us
     $scope.test = records;
    });
 ````
+
+##Like query like(_(string)_value)
+The like query builder searches for data on index using the wild card like '%value%' i.e. it will search for any record whose index will contain the value in the record index.
+
+````javascript
+ db.models.users.select('email').like('.com').getAll().then(function(records){
+  ...do something
+ });
+````
