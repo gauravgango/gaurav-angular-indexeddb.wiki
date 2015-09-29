@@ -141,3 +141,13 @@ The indexeddb by default searches as case sensitive operation throughout the def
        });
   });
 ````
+
+##Order by orderDesc(boolean)
+By default all records fetched are in ascending order.
+You can specify descending order of data by setting 'orderDesc' to true which will sort records in descending order.
+
+````javascript
+ db.models.users.orderDesc(true).getAll().then(function(records){
+         $scope.users = records; //fetched data in descending order
+ });
+```` 
