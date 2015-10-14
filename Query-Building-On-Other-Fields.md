@@ -7,8 +7,7 @@ The 'whereOther' allows to created query building on non indexed values as well 
 The 'whereOtherAnd' allows to search using 'and' logic on the result being fetched to other field values not in indexed 
 
 ````javascript
-  /*
-    data set being searched on users
+//    data set being searched on users
    {
      _id : 1, KeyPath
      email : 'test@test.com' //indexed property
@@ -44,12 +43,11 @@ The 'whereOtherAnd' allows to search using 'and' logic on the result being fetch
      addresses : [3, 5, 1]
    }
    
-  */
 
   //searching for users where gender = male and firstName = test1FirstName
 
   db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').getAll().then(function(records){
-      $scope.users = records //will return only one record 
+      $scope.users = records; //will return only one record 
   });
 ````
 
@@ -61,8 +59,8 @@ The 'whereOtherOr' allows to search using 'or' logic on the result being fetched
 
   //seraching for same even if gender is female
 
-  db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male).getAll().then(function(records){
-      $scope.users = records //will return two record 
+  db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male').getAll().then(function(records){
+      $scope.users = records; //will return two record 
   });
 ````
 
@@ -70,8 +68,8 @@ The 'whereOtherOr' allows to search using 'or' logic on the result being fetched
 
 You can further keep adding 'whereOther' function by nesting then
 ````javascript
-     db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male).whereOtherAnd('_id', 3).getAll().then(function(records){
-      $scope.users = records 
+     db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male').whereOtherAnd('_id', 3).getAll().then(function(records){
+      $scope.users = records; 
   });
 ````
 
@@ -80,8 +78,8 @@ You can further keep adding 'whereOther' function by nesting then
 Similarly you can use the the 'whereIn' for non indexed fields using 'whereOtherIn' by passing an array value to filter. 
 
 ````javascript
-     db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male).whereOtherIn('_id', [3,2]).getAll().then(function(records){
-      $scope.users = records 
+     db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male').whereOtherIn('_id', [3,2]).getAll().then(function(records){
+      $scope.users = records;
   });
 ````
 
@@ -91,7 +89,7 @@ Similarly you can use the the 'whereIn' for non indexed fields using 'whereOther
 Similarly you can use the the 'whereNotIn' for non indexed fields using 'whereOtherNotIn' by passing an array value to filter. 
 
 ````javascript
-     db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male).whereOtherNotIn('_id', [1]).getAll().then(function(records){
-      $scope.users = records 
+     db.models.users.select('firstName').equal('test1FirstName').whereOtherAnd('gender', 'Male').whereOtherOr('gender','Fe-male').whereOtherNotIn('_id', [1]).getAll().then(function(records){
+      $scope.users = records;
   });
 ````
